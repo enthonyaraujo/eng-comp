@@ -35,4 +35,8 @@ A lista de fontes, categorias e rotas fica em `config/subjects.json`. A sincroni
 
 GitHub Pages com **Source: GitHub Actions**. O workflow sincroniza os repositórios na publicação da `main`, a cada hora e quando acionado manualmente. A atualização depende do início e da conclusão do workflow; não é instantânea.
 
+## Endereços anteriores
+
+Os portais antigos redirecionam para as respectivas disciplinas do Study Portal, inclusive as rotas de documentos conhecidas. Os repositórios de conteúdo e as fontes do Obsidian continuam independentes.
+
 Astro, TypeScript, Tailwind CSS, KaTeX, Mermaid e Pagefind.

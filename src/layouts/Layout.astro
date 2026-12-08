@@ -12,12 +12,13 @@ const {title='Study Portal',description='Portal acadêmico de Engenharia de Comp
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="description" content={description}/>
-    <meta name="theme-color" content="#101b2e"/>
+    <meta name="theme-color" content="#f6f8f6"/>
+    <link rel="preload" href={href()+'fonts/source-sans-3.woff2'} as="font" type="font/woff2" crossorigin="anonymous"/>
     <title>{title==='Study Portal' ? 'Study Portal — Engenharia de Computação' : title+' · Study Portal'}</title>
     <link rel="icon" type="image/svg+xml" href={href()+'favicon.svg'}/>
     <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>
     <script is:inline>
-      try{document.documentElement.dataset.theme=localStorage.getItem('study-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme='light'}
+      try{const stored=localStorage.getItem('study-theme');document.documentElement.dataset.theme=stored==='dark'||stored==='light'?stored:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
     </script>
   </head>
   <body>
@@ -25,18 +26,35 @@ const {title='Study Portal',description='Portal acadêmico de Engenharia de Comp
     <header class="header" data-pagefind-ignore>
       <div class="header-inner">
         {subject&&<button id="menu-toggle" type="button" class="icon-button mobile-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegação"><Icon name="menu" size={22}/></button>}
-        <a class="brand" href={href()}><span class="brand-mark"><Icon name="book" size={22}/></span><span><strong>Study Portal</strong><small>Engenharia de Computação</small></span></a>
-        <div class="header-actions"><Search/><button class="icon-button" type="button" id="theme-toggle" aria-label="Alternar tema"><span class="sun"><Icon name="sun" size={20}/></span><span class="moon"><Icon name="moon" size={20}/></span></button><a class="icon-button github-link" href="https://github.com/enthonyaraujo/study-portal" aria-label="Repositório do portal"><Icon name="github" size={20}/></a></div>
+        <a class="brand" href={href()}><span class="brand-mark"><Icon name="book" size={22}/></span><span><strong>Study Portal</strong><small>Acervo de Engenharia de Computação</small></span></a>
+        <div class="header-actions"><Search/><button class="icon-button" type="button" id="theme-toggle" aria-label="Ativar tema escuro" aria-pressed="false"><span class="sun"><Icon name="sun" size={20}/></span><span class="moon"><Icon name="moon" size={20}/></span></button><a class="icon-button github-link" href="https://github.com/enthonyaraujo/study-portal" aria-label="Repositório do portal"><Icon name="github" size={20}/></a></div>
       </div>
     </header>
     <slot/>
-    <footer class="site-footer" data-pagefind-ignore><span>Study Portal · UFERSA · Engenharia de Computação</span><a href="https://github.com/enthonyaraujo">Enthony Araujo</a></footer>
+    <footer class="site-footer" data-pagefind-ignore><span>Study Portal — Engenharia de Computação, UFERSA</span><a href="https://github.com/enthonyaraujo">Enthony Araujo</a></footer>
     <script>
       const root=document.documentElement;
       const theme=document.getElementById('theme-toggle')!;
-      theme.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('study-theme',next)}catch{};});
+      const media=matchMedia('(prefers-color-scheme: dark)');
+      const syncTheme=()=>{const dark=root.dataset.theme==='dark';theme.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');theme.setAttribute('aria-pressed',String(dark));document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#161e1b':'#f6f8f6');};
+      syncTheme();
+      theme.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('study-theme',next)}catch{};syncTheme();});
+      media.addEventListener('change',()=>{let override=null;try{override=localStorage.getItem('study-theme')}catch{};if(!override){root.dataset.theme=media.matches?'dark':'light';syncTheme();}});
       const menu=document.getElementById('menu-toggle');const sidebar=document.getElementById('sidebar');
-      if(menu&&sidebar)menu.addEventListener('click',()=>{const open=sidebar.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open));});
+      if(menu&&sidebar){
+        const small=matchMedia('(max-width:820px)');
+        const close=(returnFocus=false)=>{sidebar.classList.remove('menu-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir navegação');if(returnFocus)menu.focus();};
+        menu.addEventListener('click',()=>{
+          if(sidebar.classList.contains('menu-open')){close(true);return;}
+          sidebar.classList.add('menu-open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Fechar navegação');
+          const active=sidebar.querySelector<HTMLElement>('[aria-current="page"]')||sidebar.querySelector<HTMLElement>('a');active?.focus({preventScroll:true});if(active)sidebar.scrollTop=Math.max(0,active.offsetTop-sidebar.clientHeight/2);
+        });
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('menu-open')){e.preventDefault();close(true)}});
+        document.addEventListener('pointerdown',e=>{if(sidebar.classList.contains('menu-open')&&!sidebar.contains(e.target as Node)&&!menu.contains(e.target as Node))close()});
+        sidebar.addEventListener('focusout',e=>{if(e.relatedTarget&&!sidebar.contains(e.relatedTarget as Node)&&!menu.contains(e.relatedTarget as Node))close()});
+        sidebar.addEventListener('click',e=>{if((e.target as HTMLElement).closest('a')&&small.matches)close()});
+        small.addEventListener('change',()=>close());
+      }
     </script>
   </body>
 </html>

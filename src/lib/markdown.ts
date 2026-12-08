@@ -1,4 +1,6 @@
 import { marked } from 'marked';
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import sanitizeHtml from 'sanitize-html';
 import { load } from 'cheerio';
 import katex from 'katex';
@@ -68,7 +70,15 @@ export function renderMarkdown(doc:Doc){
     if(target){if(!source.files.includes(target.path))warnings.push('Missing image '+target.path);else a.attr('src',base+'materials/'+doc.subject+'/'+enc(target.path));}
     a.attr('loading','lazy').attr('decoding','async');
     const m=(a.attr('alt')||'').match(/^(.*)\|(\d+)$/);if(m)a.attr('alt',m[1].trim()).attr('width',String(Math.min(1600,Number(m[2]))));
-    if(raw.endsWith('.svg'))a.addClass('tikz-image');
+    if(raw.endsWith('.svg')){
+      a.addClass('tikz-image');
+      // Reserve intrinsic aspect ratio for local SVG diagrams without changing their source.
+      if(target&&source.files.includes(target.path)){
+        const svg=readFileSync(join(process.cwd(),'public/materials',doc.subject,target.path),'utf8');
+        const ratio=svg.match(/viewBox=["']\s*[-\d.e+]+[ ,]+[-\d.e+]+[ ,]+([\d.e+-]+)[ ,]+([\d.e+-]+)\s*["']/i);
+        if(ratio){const w=Number(ratio[1]),h=Number(ratio[2]);const width=Number(a.attr('width'))||Math.min(1000, Math.ceil(w));if(w>0&&h>0&&width>0){a.attr('width',String(width));if(!a.attr('height'))a.attr('height',String(Math.ceil(width*h/w)));}}
+      }
+    }
     if(a.parent().attr('align')==='center'||raw.endsWith('.svg'))a.parent().addClass('figure-center');
   });
   $('pre > code.language-math').each((_,el)=>$(el).parent().replaceWith('<div class="math-display" data-tex="'+esc($(el).text().trim())+'"></div>'));
@@ -89,7 +99,7 @@ export function renderMarkdown(doc:Doc){
     const pre=$(el),c=pre.find('code');if(!c.length)return;
     if(c.hasClass('language-mermaid')){pre.replaceWith('<figure class="diagram" data-mermaid="'+esc(c.text())+'"><pre>'+esc(c.text())+'</pre></figure>');diagrams++;return;}
     pre.wrap('<div class="code-wrap"></div>');
-    pre.before('<button class="copy-code" type="button" data-pagefind-ignore>Copiar</button>');
+    pre.before('<button class="copy-code" type="button" aria-live="polite" data-pagefind-ignore>Copiar</button>');
     if(c.text().length>10000)pre.addClass('long-code');
   });
   $('table').each((_,el)=>$(el).wrap('<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de dados"></div>'));

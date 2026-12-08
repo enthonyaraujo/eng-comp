@@ -32,6 +32,8 @@ jobs:
         run: npm run sync
       - name: Compilar portal e índice de busca
         run: npm run build
+      - name: Validar páginas, links e recursos
+        run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

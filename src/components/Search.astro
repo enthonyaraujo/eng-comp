@@ -2,33 +2,45 @@
 import Icon from './Icon.astro';
 import {base,sources} from '../lib/catalog';
 ---
-<button class="search-button" type="button" id="search-open" aria-label="Buscar em todas as disciplinas">
-  <Icon name="search" size={19}/><span>Buscar no portal</span><kbd>Ctrl K</kbd>
+<button class="search-button" type="button" id="search-open" aria-label="Buscar em todas as disciplinas" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
+  <Icon name="search" size={20}/><span>Buscar no portal</span><kbd>Ctrl K</kbd>
 </button>
 <dialog id="search-dialog" class="search-dialog" aria-label="Busca global" data-base={base}>
-  <div class="search-head"><Icon name="search" size={21}/><input type="search" id="search-input" placeholder="Busque por assunto, fórmula ou questão…" autocomplete="off" aria-label="Termo de busca"/><button type="button" id="search-close" aria-label="Fechar busca">Esc</button></div>
-  <div class="search-filter"><label for="search-subject">Disciplina</label><select id="search-subject"><option value="">Todas</option>{sources.map(s=><option value={s.title}>{s.title}</option>)}</select></div>
-  <div id="search-results" role="region" aria-live="polite"><p>Digite um termo para buscar nos materiais.</p></div>
+  <div class="search-head"><Icon name="search" size={21}/><input type="search" name="q" id="search-input" placeholder="Ex.: Dijkstra, Laplace, PCM…" autocomplete="off" aria-label="Termo de busca" spellcheck="false"/><button type="button" id="search-close" aria-label="Fechar busca">Fechar</button></div>
+  <div class="search-filter"><label for="search-subject">Disciplina</label><select name="disciplina" id="search-subject"><option value="">Todas as disciplinas</option>{sources.map(s=><option value={s.title}>{s.title}</option>)}</select></div>
+  <p id="search-status" class="search-status" role="status">Digite um assunto para buscar nos materiais.</p>
+  <div id="search-results" role="region" aria-label="Resultados da busca"></div>
 </dialog>
 <script>
   const dialog=document.querySelector<HTMLDialogElement>('#search-dialog')!;
   const input=document.querySelector<HTMLInputElement>('#search-input')!;
   const filter=document.querySelector<HTMLSelectElement>('#search-subject')!;
   const results=document.querySelector<HTMLElement>('#search-results')!;
+  const status=document.querySelector<HTMLElement>('#search-status')!;
   const base=dialog.dataset.base!;
   let engine:Promise<any>|undefined, serial=0;
-  let timer:ReturnType<typeof setTimeout>;
-  const open=()=>{if(!dialog.open){dialog.showModal();input.focus();input.select()}};
+  let timer:ReturnType<typeof setTimeout>, opener:HTMLElement|null=null;
+  const open=()=>{if(!dialog.open){opener=document.activeElement as HTMLElement;dialog.showModal();input.focus();input.select();if(input.value.trim())search()}else input.focus()};
   document.getElementById('search-open')!.addEventListener('click',open);
   document.querySelectorAll('[data-open-search]').forEach(el=>el.addEventListener('click',open));
   document.getElementById('search-close')!.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>{serial++;clearTimeout(timer);if(opener?.isConnected)opener.focus({preventScroll:true});});
   document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}});
+  // Reconstruct excerpts as text and <mark> only, without injecting HTML.
+  function highlight(parent:HTMLElement, excerpt:string){
+    const parsed=new DOMParser().parseFromString(excerpt,'text/html');
+    for(const n of parsed.body.childNodes){
+      if(n.nodeType===Node.ELEMENT_NODE&&(n as Element).tagName==='MARK'){
+        const mark=document.createElement('mark');mark.textContent=n.textContent||'';parent.append(mark);
+      }else parent.append(document.createTextNode(n.textContent||''));
+    }
+  }
   function search(){
     const query=input.value.trim();const id=++serial;
-    clearTimeout(timer);
-    if(!query){results.textContent='Digite um termo para buscar nos materiais.';return;}
-    results.textContent='Buscando…';
+    clearTimeout(timer);results.replaceChildren();results.setAttribute('aria-busy','false');
+    if(!query){status.textContent='Digite um assunto para buscar nos materiais.';return;}
+    status.textContent='Buscando…';results.setAttribute('aria-busy','true');
     timer=setTimeout(async()=>{
       try{
         engine??=(async()=>{const pf=await import(/* @vite-ignore */ base+'pagefind/pagefind.js');await pf.options({baseUrl:base});return pf;})();
@@ -38,18 +50,24 @@ import {base,sources} from '../lib/catalog';
         const docs=await Promise.all(res.results.slice(0,20).map((r:any)=>r.data()));
         if(id!==serial)return;
         results.replaceChildren();
-        if(!docs.length){results.textContent='Nenhum material encontrado.';return;}
+        results.setAttribute('aria-busy','false');
+        if(!docs.length){status.textContent='Nenhum material encontrado. Tente outro termo ou outra disciplina.';return;}
+        const total=res.results.length;
+        status.textContent=total===1?'1 documento encontrado.':total>20?total+' documentos encontrados. Mostrando os primeiros 20.':total+' documentos encontrados.';
+        const fragment=document.createDocumentFragment();
         for(const d of docs){
           const a=document.createElement('a');a.className='search-result';
           const url=new URL(d.url,location.origin);a.href=url.pathname.startsWith(base)?url.pathname+url.hash:base+url.pathname.replace(/^\//,'')+url.hash;
           const label=document.createElement('small');label.textContent=d.meta.subject||'Material acadêmico';
           const h=document.createElement('strong');h.textContent=d.meta.title||'Documento';
-          const excerpt=document.createElement('span');const temp=document.createElement('div');temp.innerHTML=d.excerpt;excerpt.textContent=temp.textContent;
-          a.append(label,h,excerpt);results.append(a);
+          const excerpt=document.createElement('span');highlight(excerpt,String(d.excerpt||''));
+          a.append(label,h,excerpt);fragment.append(a);
         }
-      }catch(err){if(id===serial){results.textContent='Não foi possível carregar a busca. Tente novamente.';engine=undefined;console.error(err)}}
-    },160);
+        results.append(fragment);
+      }catch(err){if(id===serial){status.textContent='Não foi possível carregar a busca. Altere o termo ou tente novamente.';results.setAttribute('aria-busy','false');engine=undefined;console.error(err)}}
+    },150);
   }
   input.addEventListener('input',search);filter.addEventListener('change',search);
-  input.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=results.querySelector('a');if(a){e.preventDefault();a.click()}}});
+  input.addEventListener('keydown',e=>{const a=results.querySelector('a');if(!a)return;if(e.key==='Enter'){e.preventDefault();a.click()}else if(e.key==='ArrowDown'){e.preventDefault();a.focus()}});
+  results.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;const links=[...results.querySelectorAll('a')];const index=links.indexOf(document.activeElement as HTMLAnchorElement);if(index<0)return;e.preventDefault();if(e.key==='ArrowUp'&&index===0)input.focus();else links[Math.max(0,Math.min(links.length-1,index+(e.key==='ArrowDown'?1:-1)))].focus()});
 </script>

@@ -26,10 +26,13 @@ Para compilar e consultar o site completo, incluindo a busca:
 
 ```bash
 npm run build
+npm run check
 npm run preview
 ```
 
 A lista de fontes, categorias e rotas fica em `config/subjects.json`. A sincronização lê o último commit da branch configurada, copia apenas arquivos de mídia necessários e gera o catálogo local ignorado pelo Git. O portal preserva a revisão de origem em cada documento.
+
+A identidade visual e os critérios de interface estão em [DESIGN.md](DESIGN.md); o contexto do produto, em [PRODUCT.md](PRODUCT.md).
 
 ## Publicação
 

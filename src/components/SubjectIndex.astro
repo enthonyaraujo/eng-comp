@@ -1,0 +1,18 @@
+---
+import {docsFor,href,sourceFor} from '../lib/catalog';
+import Icon from './Icon.astro';
+const {subject} = Astro.props as {subject:string};
+const source=sourceFor(subject);
+const all=docsFor(subject);
+const groups=[...source.groups,{id:'extra',title:'Outros materiais',prefix:''}];
+---
+<section class="subject-index" aria-label="Catálogo da disciplina" data-pagefind-ignore>
+  <div class="subject-index-heading"><h2>Materiais da disciplina</h2><span>{all.length-1} materiais</span></div>
+  {groups.map(g=>{
+    const documents=all.filter(d=>d.group===g.id);
+    return documents.length>0&&<section class="index-group" id={'materiais-'+g.id}>
+      <h3>{g.title}</h3>
+      <ul>{documents.map(d=><li><a href={href(d.route)}><span>{d.title}</span><Icon name="arrow" size={17}/></a></li>)}</ul>
+    </section>
+  })}
+</section>

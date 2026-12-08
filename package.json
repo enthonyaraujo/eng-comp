@@ -6,7 +6,8 @@
     "sync": "node scripts/sync.mjs",
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs"
   },
   "type": "module",
   "dependencies": {

@@ -1,0 +1,52 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Icon from '../components/Icon.astro';
+import {docs,docsFor,href,originalURL,sourceFor,type Doc} from '../lib/catalog';
+import {renderMarkdown} from '../lib/markdown';
+export function getStaticPaths(){return docs.map(doc=>({params:{route:doc.route},props:{doc}}))}
+const {doc} = Astro.props as {doc:Doc};
+const source=sourceFor(doc.subject);
+const rendered=renderMarkdown(doc);
+const list=docsFor(doc.subject);const index=list.findIndex(d=>d.route===doc.route);const previous=list[index-1];const next=list[index+1];
+---
+<Layout title={doc.title==='Visão geral'?source.title:doc.title} description={source.description} subject={doc.subject}>
+  <div class="reading-shell">
+    <Sidebar subject={doc.subject} route={doc.route}/>
+    <main id="main" class="reading-main">
+      <div class="breadcrumb" data-pagefind-ignore><a href={href()}>Portal</a><span>/</span><a href={href(source.id)}>{source.short}</a>{doc.group&&<><span>/</span><span>{source.groups.find(g=>g.id===doc.group)?.title||'Material'}</span></>}</div>
+      <div class="source-row" data-pagefind-ignore><span class="source-label"><span class={'subject-dot '+source.color}></span>{source.title}</span><div><a href={originalURL(doc)} target="_blank" rel="noopener noreferrer">Markdown original</a>{doc.editable&&<a href={originalURL(doc,doc.editable)} target="_blank" rel="noopener noreferrer">Fonte Obsidian</a>}</div></div>
+      {rendered.toc.length>0&&<details class="mobile-toc" data-pagefind-ignore><summary>Índice desta página</summary><div>{rendered.toc.map(h=><a href={'#'+h.id} class={'toc-'+h.level}>{h.label}</a>)}</div></details>}
+      <article class="article" data-pagefind-body data-math-count={rendered.math} data-diagram-count={rendered.diagrams}>
+        <meta data-pagefind-meta="title[content]" content={doc.title==='Visão geral'?source.title:doc.title}/>
+        <meta data-pagefind-meta="subject[content]" data-pagefind-filter="disciplina[content]" content={source.title}/>
+        <Fragment set:html={rendered.html}/>
+      </article>
+      <div class="next-prev" data-pagefind-ignore>
+        {previous?<a href={href(previous.route)}><small>Anterior</small><strong>{previous.title}</strong></a>:<span/>}
+        {next?<a href={href(next.route)} class="next"><small>Próximo</small><strong>{next.title} <Icon name="arrow" size={17}/></strong></a>:<span/>}
+      </div>
+      <p class="revision" data-pagefind-ignore>Fonte: <a href={'https://github.com/'+source.repository+'/commit/'+source.commit}>{source.repository.split('/')[1]} · {source.commit.slice(0,7)}</a></p>
+    </main>
+    <aside class="toc" aria-label="Nesta página" data-pagefind-ignore><p class="section-label">NESTA PÁGINA</p>{rendered.toc.map(h=><a class={'toc-'+h.level} href={'#'+h.id}>{h.label}</a>)}</aside>
+  </div>
+  <script>
+    for(const button of document.querySelectorAll<HTMLButtonElement>('.copy-code')){
+      button.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(button.nextElementSibling?.textContent||'');button.textContent='Copiado'}catch{button.textContent='Selecione o código'}setTimeout(()=>button.textContent='Copiar',1500)});
+    }
+    document.querySelectorAll('.mobile-toc a').forEach(a=>a.addEventListener('click',()=>{const d=a.closest('details');if(d)d.open=false}));
+    const figures=[...document.querySelectorAll<HTMLElement>('.diagram[data-mermaid]')];
+    if(figures.length){
+      (async()=>{
+        const [{default:mermaid},{default:DOMPurify}]=await Promise.all([import('mermaid'),import('dompurify')]);
+        let revision=0,queue=Promise.resolve();
+        const draw=()=>{const r=++revision;queue=queue.catch(()=>{}).then(async()=>{
+          if(r!==revision)return;
+          mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:document.documentElement.dataset.theme==='dark'?'dark':'neutral',flowchart:{htmlLabels:false}});
+          for(let i=0;i<figures.length;i++){if(r!==revision)return;const figure=figures[i];try{const {svg}=await mermaid.render('diagram-'+r+'-'+i,figure.dataset.mermaid!);if(r===revision)figure.innerHTML=DOMPurify.sanitize(svg,{USE_PROFILES:{svg:true,svgFilters:true,html:true}});}catch(e){console.warn('Mermaid:',e)}}
+        });};
+        draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+      })().catch(e=>console.warn('Diagramas indisponíveis; fonte preservada.',e));
+    }
+  </script>
+</Layout>

@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+import {href} from '../lib/catalog';
+import Search from '../components/Search.astro';
+import Icon from '../components/Icon.astro';
+const {title='Study Portal',description='Portal acadêmico de Engenharia de Computação — UFERSA',subject} = Astro.props;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#101b2e"/>
+    <title>{title==='Study Portal' ? 'Study Portal — Engenharia de Computação' : title+' · Study Portal'}</title>
+    <link rel="icon" type="image/svg+xml" href={href()+'favicon.svg'}/>
+    <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>
+    <script is:inline>
+      try{document.documentElement.dataset.theme=localStorage.getItem('study-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme='light'}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Ir para o conteúdo</a>
+    <header class="header" data-pagefind-ignore>
+      <div class="header-inner">
+        {subject&&<button id="menu-toggle" type="button" class="icon-button mobile-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegação"><Icon name="menu" size={22}/></button>}
+        <a class="brand" href={href()}><span class="brand-mark"><Icon name="book" size={22}/></span><span><strong>Study Portal</strong><small>Engenharia de Computação</small></span></a>
+        <div class="header-actions"><Search/><button class="icon-button" type="button" id="theme-toggle" aria-label="Alternar tema"><span class="sun"><Icon name="sun" size={20}/></span><span class="moon"><Icon name="moon" size={20}/></span></button><a class="icon-button github-link" href="https://github.com/enthonyaraujo/study-portal" aria-label="Repositório do portal"><Icon name="github" size={20}/></a></div>
+      </div>
+    </header>
+    <slot/>
+    <footer class="site-footer" data-pagefind-ignore><span>Study Portal · UFERSA · Engenharia de Computação</span><a href="https://github.com/enthonyaraujo">Enthony Araujo</a></footer>
+    <script>
+      const root=document.documentElement;
+      const theme=document.getElementById('theme-toggle')!;
+      theme.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('study-theme',next)}catch{};});
+      const menu=document.getElementById('menu-toggle');const sidebar=document.getElementById('sidebar');
+      if(menu&&sidebar)menu.addEventListener('click',()=>{const open=sidebar.classList.toggle('menu-open');menu.setAttribute('aria-expanded',String(open));});
+    </script>
+  </body>
+</html>

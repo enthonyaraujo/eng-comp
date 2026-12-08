@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.sources/
+src/generated/
+public/materials/
+.env*
+.DS_Store

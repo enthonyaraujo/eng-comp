@@ -1,0 +1,16 @@
+---
+import {sources,docsFor,href} from '../lib/catalog';
+import Icon from './Icon.astro';
+const {subject,route} = Astro.props;
+---
+<nav class="sidebar" aria-label="Disciplinas e materiais" id="sidebar">
+  <a href={href()} class="sidebar-home"><Icon name="book" size={18}/> Visão geral do portal</a>
+  <p class="section-label">DISCIPLINAS</p>
+  {sources.map(s=><details class="subject-nav" open={s.id===subject}>
+    <summary><span class={'subject-dot '+s.color}></span><span>{s.short}</span></summary>
+    <div class="subject-links">
+      {docsFor(s.id).filter(d=>!d.group).map(d=><a href={href(d.route)} class:list={['nav-link',{'active':d.route===route}]} aria-current={d.route===route?'page':undefined}>{d.title}</a>)}
+      {[...s.groups,{id:'extra',title:'Outros materiais',prefix:''}].map(g=>{const list=docsFor(s.id).filter(d=>d.group===g.id);return list.length>0&&<div class="nav-group"><p>{g.title}</p>{list.map(d=><a href={href(d.route)} class:list={['nav-link',{'active':d.route===route}]} aria-current={d.route===route?'page':undefined}>{d.title}</a>)}</div>})}
+    </div>
+  </details>)}
+</nav>

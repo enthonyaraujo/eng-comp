@@ -1,0 +1,26 @@
+{
+  "name": "study-portal",
+  "version": "1.0.0",
+  "description": "Portal acadêmico de Engenharia de Computação",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "cheerio": "1.2.0",
+    "dompurify": "3.5.1",
+    "katex": "0.19.1",
+    "marked": "18.4.1",
+    "mermaid": "12.4.1",
+    "pagefind": "1.6.0",
+    "sanitize-html": "2.18.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2"
+  },
+  "private": true
+}

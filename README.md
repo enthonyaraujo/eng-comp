@@ -1,3 +1,38 @@
 # Study Portal
 
-Portal acadêmico de Engenharia de Computação — UFERSA.
+Portal acadêmico de Engenharia de Computação da UFERSA. Integra anotações, exercícios e projetos de diferentes disciplinas em uma interface única.
+
+[Acessar o portal de estudos](https://enthonyaraujo.github.io/study-portal/)
+
+## Repositórios de conteúdo
+
+- [Algoritmos e Estruturas de Dados](https://github.com/enthonyaraujo/algorithms-and-data-structures)
+- [Sistemas de Controle](https://github.com/enthonyaraujo/control_systems)
+- [Sistemas de Transmissão de Dados](https://github.com/enthonyaraujo/data_transmission_systems)
+
+Os materiais são mantidos nos repositórios originais, inclusive as fontes do Obsidian. Nenhuma cópia das anotações é versionada neste repositório.
+
+## Desenvolvimento
+
+Node.js 24 e Git.
+
+```bash
+npm ci
+npm run sync
+npm run dev
+```
+
+Para compilar e consultar o site completo, incluindo a busca:
+
+```bash
+npm run build
+npm run preview
+```
+
+A lista de fontes, categorias e rotas fica em `config/subjects.json`. A sincronização lê o último commit da branch configurada, copia apenas arquivos de mídia necessários e gera o catálogo local ignorado pelo Git. O portal preserva a revisão de origem em cada documento.
+
+## Publicação
+
+GitHub Pages com **Source: GitHub Actions**. O workflow sincroniza os repositórios na publicação da `main`, a cada hora e quando acionado manualmente. A atualização depende do início e da conclusão do workflow; não é instantânea.
+
+Astro, TypeScript, Tailwind CSS, KaTeX, Mermaid e Pagefind.

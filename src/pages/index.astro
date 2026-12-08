@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import {sources,docs,docsFor,href} from '../lib/catalog';
+---
+<Layout>
+  <main id="main" class="home-shell" data-pagefind-ignore>
+    <section class="hero">
+      <div class="hero-content">
+        <span class="eyebrow"><span class="status-dot"></span> ACERVO ACADÊMICO · UFERSA</span>
+        <h1>Estude tudo em<br/><span>um só lugar.</span></h1>
+        <p>Anotações, exercícios e projetos de Engenharia de Computação. Um acervo integrado, organizado por disciplina e sincronizado com os repositórios originais.</p>
+        <div class="hero-actions"><button type="button" class="primary-button" data-open-search><Icon name="search" size={19}/> Buscar nos materiais <kbd>Ctrl K</kbd></button><a class="secondary-button" href="#disciplinas">Explorar disciplinas <Icon name="arrow" size={18}/></a></div>
+      </div>
+      <div class="hero-panel" aria-hidden="true">
+        <svg viewBox="0 0 320 220" width="100%" fill="none">
+          <rect x="22" y="26" width="276" height="168" rx="15" stroke="currentColor" opacity=".15"/>
+          <path d="M38 60h244M38 160h244" stroke="currentColor" stroke-dasharray="4 5" opacity=".2"/>
+          <rect x="43" y="76" width="72" height="68" rx="10" fill="#5b9bfa" opacity=".15"/>
+          <path d="m68 97-13 13 13 13m22-26 13 13-13 13M83 89l-7 42" stroke="#78b0ff" stroke-width="2" stroke-linecap="round"/>
+          <rect x="124" y="76" width="72" height="68" rx="10" fill="#bba0fb" opacity=".14"/>
+          <rect x="137" y="101" width="16" height="18" rx="3" stroke="#bbadff" stroke-width="2"/><rect x="167" y="101" width="16" height="18" rx="3" stroke="#bbadff" stroke-width="2"/><path d="M153 110h14m8 9v13h-30v-13" stroke="#bbadff" stroke-width="2"/>
+          <rect x="205" y="76" width="72" height="68" rx="10" fill="#72d7cf" opacity=".12"/>
+          <path d="M218 110h7l7-19 12 38 7-19h13" stroke="#76dcd3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="47" cy="43" r="3" fill="#7ab1ff"/><circle cx="58" cy="43" r="3" fill="#9eabbd" opacity=".5"/><circle cx="69" cy="43" r="3" fill="#9eabbd" opacity=".5"/>
+          <path d="M133 177h54" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+        </svg>
+        <div class="hero-counts"><div><strong>{sources.length}</strong><span>Áreas de estudo</span></div><div><strong>{docs.length}</strong><span>Documentos</span></div><div><strong>{sources.length}</strong><span>Repositórios</span></div></div>
+      </div>
+    </section>
+    <section id="disciplinas" class="subjects-section">
+      <div class="section-heading"><div><span class="section-label">CATÁLOGO</span><h2>Disciplinas</h2></div><p>Selecione uma área para explorar os materiais.</p></div>
+      <div class="subject-grid">
+        {sources.map(s=><article class={'subject-card '+s.color}>
+          <div class="card-top"><span class="subject-icon"><Icon name={s.icon} size={27}/></span><span class="count-badge">{docsFor(s.id).length} documentos</span></div>
+          <h3><a href={href(s.id)}>{s.title}</a></h3><p>{s.description}</p>
+          <div class="group-tags">{s.groups.map(g=><span>{g.title}</span>)}</div>
+          <a class="card-link" href={href(s.id)}>Abrir materiais <Icon name="arrow" size={20}/></a>
+        </article>)}
+      </div>
+    </section>
+    <section class="about-strip"><div><span class="section-label">COMO FUNCIONA</span><h2>Uma interface. Fontes independentes.</h2><p>O portal é gerado a partir dos materiais originais no GitHub. As anotações continuam editáveis em seus próprios repositórios e no Obsidian.</p></div><a href="https://github.com/enthonyaraujo/study-portal" class="secondary-button"><Icon name="github" size={19}/> Ver repositório</a></section>
+  </main>
+</Layout>

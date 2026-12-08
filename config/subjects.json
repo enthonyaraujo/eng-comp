@@ -1,0 +1,73 @@
+[
+  {
+    "id": "aed", "short": "Algoritmos e estruturas", "title": "Algoritmos e Estruturas de Dados", "repository": "enthonyaraujo/algorithms-and-data-structures", "branch": "main",
+    "description": "Lógica de programação, estruturas de dados, algoritmos e projetos práticos em C.",
+    "color": "blue", "icon": "code", "includes": ["00-exercicios/", "01-logica-fundamentos/", "02-estruturas-de-dados-1/", "03-estruturas-de-dados-2/"],
+    "groups": [
+      {"id":"fundamentos","title":"Lógica de programação","prefix":"01-logica-fundamentos/"},
+      {"id":"aed1","title":"Estruturas de Dados I","prefix":"02-estruturas-de-dados-1/"},
+      {"id":"aed2","title":"Estruturas de Dados II","prefix":"03-estruturas-de-dados-2/"}
+    ],
+    "pages": [
+      ["README.md","", "Visão geral","inicio",""],
+      ["01-logica-fundamentos/01 - Fundamentos e Lógica.md","logica","Fundamentos e lógica","logica","fundamentos"],
+      ["02-estruturas-de-dados-1/02 - Estruturas de Dados 1.md","aed1","Algoritmos e Estruturas de Dados I","aed1","aed1"],
+      ["02-estruturas-de-dados-1/projetos/auto-repair-shop/README.md","oficina","Projeto: oficina mecânica","oficina","aed1"],
+      ["03-estruturas-de-dados-2/03 - Estruturas de Dados 2.md","aed2","Algoritmos e Estruturas de Dados II","aed2","aed2"],
+      ["03-estruturas-de-dados-2/projetos/biblioteca_ibge/README.md","ibge","Projeto: Biblioteca IBGE","ibge","aed2"],
+      ["03-estruturas-de-dados-2/projetos/biblioteca_ibge/docs/atividade.md","ibge/atividade","IBGE — Enunciados","atividade","aed2"],
+      ["03-estruturas-de-dados-2/projetos/biblioteca_ibge/docs/como_usar.md","ibge/como-usar","IBGE — Como usar","uso","aed2"],
+      ["03-estruturas-de-dados-2/projetos/biblioteca_ibge/RELATORIO.md","ibge/relatorio","IBGE — Relatório","relatorio","aed2"],
+      ["03-estruturas-de-dados-2/projetos/biblioteca_ibge/docs/fluxograma.md","ibge/fluxogramas","IBGE — Fluxogramas","fluxograma","aed2"],
+      ["03-estruturas-de-dados-2/projetos/biblioteca_ibge/docs/municipios.md","ibge/municipios","IBGE — Municípios","municipios","aed2"],
+      ["03-estruturas-de-dados-2/projetos/biblioteca_ibge/exercicios/README.md","ibge/exercicios","IBGE — Exercícios","exercicios","aed2"],
+      ["03-estruturas-de-dados-2/projetos/hash_table/README.md","hash","Projeto: tabela hash","hash","aed2"],
+      ["03-estruturas-de-dados-2/projetos/hash_table/resultados/testes_manuais.md","hash/testes","Hash — Testes manuais","testes-hash","aed2"],
+      ["03-estruturas-de-dados-2/projetos/hash_table/resultados/experimentos_config40.md","hash/medicoes","Hash — Medições","medicoes-hash","aed2"],
+      ["03-estruturas-de-dados-2/projetos/hash_table/resultados/analise.md","hash/analise","Hash — Análise experimental","analise-hash","aed2"]
+    ]
+  },
+  {
+    "id": "controle", "short": "Sistemas de controle", "title": "Sistemas de Controle", "repository": "enthonyaraujo/control_systems", "branch": "main",
+    "description": "Controle I e II, modelagem, projeto de controladores e aplicações em MATLAB e Simulink.",
+    "color": "purple", "icon": "control", "includes": ["controle-I/","controle-II/","matlab/"],
+    "groups": [
+      {"id":"controle1","title":"Sistemas de Controle I","prefix":"controle-I/"},
+      {"id":"controle2","title":"Sistemas de Controle II","prefix":"controle-II/"},
+      {"id":"matlab","title":"MATLAB e Simulink","prefix":"matlab/"}
+    ],
+    "pages": [
+      ["README.md","","Visão geral","inicio",""],
+      ["controle-I/README.md","controle1","Índice — Controle I","controle1","controle1"],
+      ["controle-I/Unidade-1.md","controle1/unidade1","Unidade 1 — Modelagem e Laplace","controle1-unidade1","controle1"],
+      ["controle-I/Unidade-2.md","controle1/unidade2","Unidade 2 — Resposta temporal e estabilidade","controle1-unidade2","controle1"],
+      ["controle-I/Unidade-3.md","controle1/unidade3","Unidade 3 — Erros e controle digital","controle1-unidade3","controle1"],
+      ["controle-II/README.md","controle2","Índice — Controle II","controle2","controle2"],
+      ["controle-II/Unidade-1.md","controle2/unidade1","Unidade 1 — Lugar geométrico das raízes","controle2-unidade1","controle2"],
+      ["controle-II/Unidade-2.md","controle2/unidade2","Unidade 2 — Projeto de controladores","controle2-unidade2","controle2"],
+      ["controle-II/Unidade-3.md","controle2/unidade3","Unidade 3 — Variáveis de estado","controle2-unidade3","controle2"],
+      ["matlab/anotações.md","matlab","Anotações de MATLAB","matlab","matlab"],
+      ["matlab/materiais.md","matlab/materiais","Códigos e exercícios","pratica","matlab"]
+    ]
+  },
+  {
+    "id": "std", "short": "Transmissão de dados", "title": "Sistemas de Transmissão de Dados", "repository": "enthonyaraujo/data_transmission_systems", "branch": "main",
+    "description": "Comunicações, modulação analógica e digital, PCM, filtros e listas de exercícios.",
+    "color": "teal", "icon": "signal", "includes": ["docs/","src/"],
+    "groups": [
+      {"id":"unidades","title":"Unidades","prefix":"docs/Unidade "},
+      {"id":"listas","title":"Listas de exercícios","prefix":"docs/Lista"},
+      {"id":"codigos","title":"Material complementar","prefix":"src/"}
+    ],
+    "pages": [
+      ["README.md","","Visão geral","inicio",""],
+      ["docs/Unidade 1.md","unidade1","Unidade 1 — Transmissão e potência","unidade1","unidades"],
+      ["docs/Unidade 2.md","unidade2","Unidade 2 — PCM, codificação e BER","unidade2","unidades"],
+      ["docs/Unidade 3.md","unidade3","Unidade 3 — Modulação digital e filtros","unidade3","unidades"],
+      ["docs/Lista-Exercicios-Un1.md","lista1","Lista — Unidade 1","lista1","listas"],
+      ["docs/Lista-Exercicios-Un2.md","lista2","Lista — Unidade 2","lista2","listas"],
+      ["docs/Lista-Exercicios-Un3.md","lista3","Lista — Unidade 3","lista3","listas"],
+      ["src/README.md","codigos","Códigos de apoio","codigos","codigos"]
+    ]
+  }
+]

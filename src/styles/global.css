@@ -1,4 +1,17 @@
-@import "tailwindcss";
+/* Reset mínimo, no lugar do preflight do Tailwind (nenhuma classe utilitária era usada). */
+html { -webkit-text-size-adjust: 100%; tab-size: 4; line-height: 1.5; }
+body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre, hr { margin: 0; }
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+ul, ol, menu { margin: 0; padding: 0; list-style: none; }
+img, svg, video, canvas { display: block; vertical-align: middle; }
+img, video { max-width: 100%; height: auto; }
+button, input, select { color: inherit; background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; }
+button { cursor: pointer; }
+table { border-collapse: collapse; border-color: inherit; text-indent: 0; }
+code, kbd, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 1em; }
+dialog { padding: 0; }
+summary { display: list-item; }
+[hidden]:not([hidden="until-found"]) { display: none; }
 
 @font-face {
   font-family: "Source Sans 3";

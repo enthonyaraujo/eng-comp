@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { load } from 'cheerio';
 
 const root = 'dist';
-const base = '/study-portal/';
-const origin = 'https://enthonyaraujo.github.io';
+import config from '../astro.config.mjs';
+const base = config.base.replace(/\/$/, '') + '/';
+const origin = new URL(config.site).origin;
 const catalog = JSON.parse(readFileSync('src/generated/catalog.json', 'utf8'));
 const routes = ['', ...catalog.docs.map(doc => doc.route + '/')];
 const pages = new Map(routes.map(route => [
@@ -22,6 +23,10 @@ for (const [route, $] of pages) {
     const raw = $(el).attr('href') || $(el).attr('src');
     if (!raw) return;
     const url = new URL(raw, origin + route);
+    if (url.origin === origin && /^\/study-portal(?:\/|$)/.test(url.pathname)) {
+      errors.push(route + ': outdated portal URL ' + raw);
+      return;
+    }
     if (url.origin !== origin || !url.pathname.startsWith(base)) return;
     links++;
     const relative = decodeURIComponent(url.pathname.slice(base.length));

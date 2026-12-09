@@ -52,7 +52,12 @@ export function renderMarkdown(doc:Doc){
     }
     if(raw.startsWith('#')){a.attr('href','#'+slug(decodeURIComponent(raw.slice(1))));return;}
     if(raw.startsWith('https://enthonyaraujo.github.io/')){
-      const url=new URL(raw);const legacySource=sources.find(s=>url.pathname.split('/')[1]===s.repository.split('/')[1]);
+      const url=new URL(raw);
+      // Preserve references to the old project Pages path after the repository rename.
+      if(/^\/study-portal(?:\/|$)/.test(url.pathname)){
+        a.attr('href',base+url.pathname.replace(/^\/study-portal\/?/,'')+url.search+url.hash);return;
+      }
+      const legacySource=sources.find(s=>url.pathname.split('/')[1]===s.repository.split('/')[1]);
       if(legacySource){const [key,anchor]=url.hash.slice(1).split('/');const target=docs.find(d=>d.subject===legacySource.id&&d.legacy===(key||'inicio'));a.attr('href',href(target?.route||legacySource.id)+(anchor?'#'+encodeURIComponent(decodeURIComponent(anchor)):''));return;}
     }
     const target=localTarget(raw,doc.file);if(!target)return;

@@ -7,8 +7,8 @@ Portal acadêmico de Engenharia de Computação da UFERSA. Integra anotações, 
 ## Repositórios de conteúdo
 
 - [Algoritmos e Estruturas de Dados](https://github.com/enthonyaraujo/algorithms-and-data-structures)
-- [Sistemas de Controle](https://github.com/enthonyaraujo/control_systems)
-- [Sistemas de Transmissão de Dados](https://github.com/enthonyaraujo/data_transmission_systems)
+- [Sistemas de Controle](https://github.com/enthonyaraujo/control-systems)
+- [Sistemas de Transmissão de Dados](https://github.com/enthonyaraujo/data-transmission-systems)
 
 Os materiais são mantidos nos repositórios originais, inclusive as fontes do Obsidian. Nenhuma cópia das anotações é versionada neste repositório.
 

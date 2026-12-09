@@ -28,7 +28,7 @@
     ]
   },
   {
-    "id": "controle", "short": "Sistemas de controle", "title": "Sistemas de Controle", "repository": "enthonyaraujo/control_systems", "branch": "main",
+    "id": "controle", "short": "Sistemas de controle", "title": "Sistemas de Controle", "repository": "enthonyaraujo/control-systems", "branch": "main",
     "description": "Controle I e II, modelagem, projeto de controladores e aplicações em MATLAB e Simulink.",
     "color": "purple", "icon": "control", "includes": ["controle-I/","controle-II/","matlab/"],
     "groups": [
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "id": "std", "short": "Transmissão de dados", "title": "Sistemas de Transmissão de Dados", "repository": "enthonyaraujo/data_transmission_systems", "branch": "main",
+    "id": "std", "short": "Transmissão de dados", "title": "Sistemas de Transmissão de Dados", "repository": "enthonyaraujo/data-transmission-systems", "branch": "main",
     "description": "Comunicações, modulação analógica e digital, PCM, filtros e listas de exercícios.",
     "color": "teal", "icon": "signal", "includes": ["docs/","src/"],
     "groups": [

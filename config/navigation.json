@@ -1,0 +1,208 @@
+{
+ "aed": [
+  {
+   "title": "Material de estudo",
+   "items": [
+    {
+     "key": "inicio",
+     "label": "Visão geral"
+    },
+    {
+     "key": "logica",
+     "label": "01 · Lógica de programação"
+    },
+    {
+     "key": "aed1",
+     "label": "02 · Estruturas de dados I"
+    },
+    {
+     "key": "aed2",
+     "label": "03 · Estruturas de dados II"
+    }
+   ]
+  },
+  {
+   "title": "Projetos",
+   "items": [
+    {
+     "key": "oficina",
+     "label": "Oficina mecânica"
+    },
+    {
+     "key": "ibge",
+     "label": "Biblioteca IBGE"
+    },
+    {
+     "title": "Documentação IBGE",
+     "items": [
+      {
+       "key": "atividade",
+       "label": "Enunciados"
+      },
+      {
+       "key": "uso",
+       "label": "Como usar"
+      },
+      {
+       "key": "relatorio",
+       "label": "Relatório"
+      },
+      {
+       "key": "fluxograma",
+       "label": "Fluxogramas"
+      },
+      {
+       "key": "municipios",
+       "label": "Municípios"
+      },
+      {
+       "key": "exercicios",
+       "label": "Exercícios"
+      }
+     ]
+    },
+    {
+     "key": "hash",
+     "label": "Tabela hash"
+    },
+    {
+     "title": "Resultados da tabela hash",
+     "items": [
+      {
+       "key": "testes-hash",
+       "label": "Testes manuais"
+      },
+      {
+       "key": "medicoes-hash",
+       "label": "Medições"
+      },
+      {
+       "key": "analise-hash",
+       "label": "Análise experimental"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "controle": [
+  {
+   "title": "Material de estudo",
+   "items": [
+    {
+     "key": "inicio",
+     "label": "Visão geral"
+    }
+   ]
+  },
+  {
+   "title": "Sistemas de controle I",
+   "items": [
+    {
+     "key": "controle1",
+     "label": "Índice da disciplina"
+    },
+    {
+     "key": "controle1-unidade1",
+     "label": "01 · Modelagem e Laplace"
+    },
+    {
+     "key": "controle1-unidade2",
+     "label": "02 · Resposta temporal e estabilidade"
+    },
+    {
+     "key": "controle1-unidade3",
+     "label": "03 · Erros e controle digital"
+    }
+   ]
+  },
+  {
+   "title": "Sistemas de controle II",
+   "items": [
+    {
+     "key": "controle2",
+     "label": "Índice da disciplina"
+    },
+    {
+     "key": "controle2-unidade1",
+     "label": "01 · Lugar geométrico das raízes"
+    },
+    {
+     "key": "controle2-unidade2",
+     "label": "02 · Projeto de controladores"
+    },
+    {
+     "key": "controle2-unidade3",
+     "label": "03 · Variáveis de estado"
+    }
+   ]
+  },
+  {
+   "title": "Matlab e Simulink",
+   "items": [
+    {
+     "key": "matlab",
+     "label": "Anotações"
+    },
+    {
+     "key": "pratica",
+     "label": "Códigos e exercícios"
+    }
+   ]
+  }
+ ],
+ "std": [
+  {
+   "title": "Material de estudo",
+   "items": [
+    {
+     "key": "inicio",
+     "label": "Visão geral"
+    }
+   ]
+  },
+  {
+   "title": "Unidades",
+   "items": [
+    {
+     "key": "unidade1",
+     "label": "01 · Transmissão, potência e modulação analógica"
+    },
+    {
+     "key": "unidade2",
+     "label": "02 · PCM, codificação e BER"
+    },
+    {
+     "key": "unidade3",
+     "label": "03 · Modulação digital e filtros"
+    }
+   ]
+  },
+  {
+   "title": "Listas de exercícios",
+   "items": [
+    {
+     "key": "lista1",
+     "label": "Lista — Unidade 1"
+    },
+    {
+     "key": "lista2",
+     "label": "Lista — Unidade 2"
+    },
+    {
+     "key": "lista3",
+     "label": "Lista — Unidade 3"
+    }
+   ]
+  },
+  {
+   "title": "Material complementar",
+   "items": [
+    {
+     "key": "codigos",
+     "label": "Códigos de apoio"
+    }
+   ]
+  }
+ ]
+}

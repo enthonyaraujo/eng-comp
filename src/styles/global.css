@@ -92,8 +92,6 @@ html[data-theme="dark"] .sun { display: none; }
 .subject-list { border-top: 1px solid var(--border); }
 .subject-card { display: grid; grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); align-items: center; gap: 60px; padding: 18px 0; border-bottom: 1px solid var(--border); }
 .subject-meta { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 14px; font-weight: 500; }
-.subject-meta svg { color: var(--accent); }
-.meta-separator { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
 .subject-card h3 { font-size: 25px; font-weight: 660; letter-spacing: -.02em; line-height: 1.22; margin: 8px 0 7px; }
 .subject-card h3 a { display: inline-flex; align-items: baseline; gap: 9px; }
 .subject-card h3 a svg { align-self: center; color: var(--accent); }

@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import {sources,docs,docsFor,href} from '../lib/catalog';
-const subjectNames:Record<string,string> = {aed:'AED',controle:'Controle',std:'STD'};
 ---
 <Layout>
   <main id="main" class="home-shell" data-pagefind-ignore>
@@ -27,7 +26,7 @@ const subjectNames:Record<string,string> = {aed:'AED',controle:'Controle',std:'S
           const documents=docsFor(s.id);
           return <article class="subject-card">
             <div class="subject-summary">
-              <div class="subject-meta"><Icon name={s.icon} size={20}/><span>{subjectNames[s.id]||s.short}</span><span class="meta-separator" aria-hidden="true"></span><span>{documents.length} documentos</span></div>
+              <div class="subject-meta"><span>{documents.length} documentos</span></div>
               <h3><a href={href(s.id)}>{s.title} <Icon name="arrow" size={19}/></a></h3>
               <p>{s.description}</p>
             </div>

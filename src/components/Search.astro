@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import {base,sources} from '../lib/catalog';
 ---
 <button class="search-button" type="button" id="search-open" aria-label="Buscar em todas as disciplinas" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k">
-  <Icon name="search" size={20}/><span>Buscar no portal</span><kbd>Ctrl K</kbd>
+  <Icon name="search" size={20}/><span>Buscar no portal</span>
 </button>
 <dialog id="search-dialog" class="search-dialog" aria-label="Busca global" data-base={base}>
   <div class="search-head"><Icon name="search" size={21}/><input type="search" name="q" id="search-input" placeholder="Ex.: Dijkstra, Laplace, PCM…" autocomplete="off" aria-label="Termo de busca" spellcheck="false"/><button type="button" id="search-close" aria-label="Fechar busca">Fechar</button></div>

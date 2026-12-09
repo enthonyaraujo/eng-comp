@@ -245,7 +245,7 @@ html[data-theme="dark"] .tikz-image { border: 1px solid var(--border); }
   .brand strong { font-size: 18px; }
   .header-actions { gap: 2px; }
   .search-button { min-width: 44px; width: 44px; justify-content: center; padding: 8px; border-color: transparent; background: transparent; }
-  .search-button span, .search-button kbd { display: none; }
+  .search-button span { display: none; }
   .github-link { display: none; }
   .home-shell { padding: 30px 20px 44px; }
   .intro { grid-template-columns: 1fr; gap: 27px; padding: 0 0 29px; }
@@ -291,7 +291,6 @@ html[data-theme="dark"] .tikz-image { border: 1px solid var(--border); }
   .brand strong { font-size: 17px; }
   .home-shell, .reading-shell { padding-inline: 15px; }
   .intro h1 { font-size: 36px; }
-  .catalog-search kbd { display: none; }
   .subject-index-heading { flex-wrap: wrap; }
   .article h1 { font-size: 31px; }
   .section-heading > span { font-size: 13px; }

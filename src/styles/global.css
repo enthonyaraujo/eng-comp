@@ -212,6 +212,8 @@ html[data-theme="dark"] .tikz-image { border: 1px solid var(--border); }
 .article :not(pre) > code { background: var(--surface); padding: 2px 4px; border-radius: 4px; }
 .article pre { padding: 36px 14px 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; overflow: auto; max-width: 100%; white-space: pre; font-size: 14px; line-height: 1.65; overflow-wrap: normal; margin: 15px 0; }
 .article pre code { font-size: inherit; padding: 0; }
+.article pre.shiki span { color: var(--shiki-light); }
+html[data-theme="dark"] .article pre.shiki span { color: var(--shiki-dark); }
 .code-wrap { position: relative; }
 .copy-code { position: absolute; right: 8px; top: 5px; min-height: 30px; border: 1px solid var(--control-border); border-radius: 4px; background: var(--panel); color: var(--muted); font-size: 13px; padding: 3px 9px; z-index: 1; }
 .copy-code:hover, .copy-code[data-copied="true"] { color: var(--accent); background: var(--accent-soft); }

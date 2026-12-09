@@ -4,7 +4,23 @@ import {join} from 'node:path';
 import sanitizeHtml from 'sanitize-html';
 import { load } from 'cheerio';
 import katex from 'katex';
+import {createHighlighterCoreSync} from 'shiki/core';
+import {createJavaScriptRegexEngine} from 'shiki/engine/javascript';
+import githubLight from 'shiki/themes/github-light.mjs';
+import githubDark from 'shiki/themes/github-dark.mjs';
+import langC from 'shiki/langs/c.mjs';
+import langCpp from 'shiki/langs/cpp.mjs';
+import langJava from 'shiki/langs/java.mjs';
+import langMatlab from 'shiki/langs/matlab.mjs';
+import langBash from 'shiki/langs/bash.mjs';
+import langPython from 'shiki/langs/python.mjs';
+import langJson from 'shiki/langs/json.mjs';
+import langRust from 'shiki/langs/rust.mjs';
 import {docs,sources,sourceFor,href,base,type Doc} from './catalog';
+// Realce de sintaxe feito no build, com duas paletas alternadas pelo tema do portal.
+const highlighter=createHighlighterCoreSync({themes:[githubLight,githubDark],langs:[langC,langCpp,langJava,langMatlab,langBash,langPython,langJson,langRust],engine:createJavaScriptRegexEngine()});
+const known=new Set(highlighter.getLoadedLanguages());
+const aliases:Record<string,string>={sh:'bash',shell:'bash',zsh:'bash','c++':'cpp',py:'python',m:'matlab'};
 const enc = (p:string) => p.split('/').map(encodeURIComponent).join('/');
 const esc = (s:string) => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 const normal = (s:string) => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
@@ -103,6 +119,12 @@ export function renderMarkdown(doc:Doc){
   $('pre').each((_,el)=>{
     const pre=$(el),c=pre.find('code');if(!c.length)return;
     if(c.hasClass('language-mermaid')){pre.replaceWith('<figure class="diagram" data-mermaid="'+esc(c.text())+'"><pre>'+esc(c.text())+'</pre></figure>');diagrams++;return;}
+    const lang=(c.attr('class')||'').match(/language-([\w+#-]+)/)?.[1]?.toLowerCase()||'';
+    const resolved=aliases[lang]||lang;
+    if(known.has(resolved)){
+      const colored=load(highlighter.codeToHtml(c.text().replace(/\n$/,''),{lang:resolved,themes:{light:'github-light',dark:'github-dark'},defaultColor:false}),{},false);
+      pre.addClass('shiki');c.html(colored('code').html()||'');
+    }
     pre.wrap('<div class="code-wrap"></div>');
     pre.before('<button class="copy-code" type="button" aria-live="polite" data-pagefind-ignore>Copiar</button>');
     if(c.text().length>10000)pre.addClass('long-code');

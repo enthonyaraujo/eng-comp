@@ -30,7 +30,7 @@ npm run check
 npm run preview
 ```
 
-A lista de fontes, categorias e rotas fica em `config/subjects.json`. A sincronização lê o último commit da branch configurada, copia apenas arquivos de mídia necessários e gera o catálogo local ignorado pelo Git. O portal preserva a revisão de origem em cada documento.
+A lista de fontes, categorias e rotas fica em `config/subjects.json`; os rótulos do menu lateral ficam em `config/navigation.json`. A sincronização lê o último commit da branch configurada, copia apenas arquivos de mídia necessários e gera o catálogo local ignorado pelo Git. O portal preserva a revisão de origem em cada documento.
 
 A identidade visual e os critérios de interface estão em [DESIGN.md](DESIGN.md); o contexto do produto, em [PRODUCT.md](PRODUCT.md).
 
@@ -42,4 +42,4 @@ GitHub Pages com **Source: GitHub Actions**. O workflow sincroniza os repositór
 
 O endereço oficial é https://enthonyaraujo.github.io/eng-comp/. Os endereços anteriores do portal e os sites individuais das disciplinas foram desativados. Os repositórios de conteúdo e as fontes do Obsidian continuam independentes.
 
-Astro, TypeScript, Tailwind CSS, KaTeX, Mermaid e Pagefind.
+Astro, TypeScript, KaTeX, Mermaid, Shiki e Pagefind.

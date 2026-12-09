@@ -1,26 +1,27 @@
 # Sistema visual do Portal de Estudos
 
-Direção: **biblioteca técnica**. Modo Read, com navegação operável. A página inicial é um índice consultável, não uma vitrine. O conteúdo acadêmico deve ser o elemento de maior presença.
+Direção: **biblioteca técnica**. Modo Read, com navegação operável. A página inicial é um índice de livro consultável, não uma vitrine. O conteúdo acadêmico deve ser o elemento de maior presença.
 
 ## Fundamentos
 
-- Tema claro monocromático: fundo e painel brancos (#ffffff), texto (#171717), texto secundário (#595959), realce (#242424) e filetes (#dedede).
-- Tema escuro monocromático, padrão para novos acessos: fundo preto puro (#000000), painéis (#101010), texto (#f5f5f5), texto secundário (#b3b3b3) e realce (#e5e5e5). A escolha manual do tema é preservada. Mesmos significados em ambos os temas; as cores dos materiais acadêmicos originais são preservadas.
-- Source Sans 3 variável, hospedada localmente (OFL), para navegação e leitura; monoespaçada apenas para código. Texto 17–18px, largura de leitura até 77ch. H1 36–44px no desktop / 32px no celular. Labels em sentence case, não adornos.
-- Escala de espaçamento 4, 8, 12, 16, 24, 32, 48 e 64px. Linhas horizontais organizam o catálogo; bordas em controles, sem caixas decorativas.
-- AED, Controle e STD compartilham componentes; a diferença vem do conteúdo e agrupamento real, não de temas arbitrários.
+- Papel frio, não creme. Tema claro: fundo #f6f7f9, painel #ffffff, texto #151a22, texto secundário #5a6472 e filetes #d9dee6. Tema escuro (padrão para novos acessos): fundo #0e1218, painel #141922, texto #e4e8ee, texto secundário #a3acb9 e filetes #252c37. A escolha manual do tema é preservada. As cores dos materiais acadêmicos originais são preservadas.
+- Uma cor por disciplina, definida em `config/subjects.json` e aplicada só em links, item ativo, contagens e marcas: AED azul, Controle violeta, STD verde-azulado (versões mais claras no tema escuro). Nenhuma cor é usada como decoração.
+- Literata variável (OFL, hospedada localmente) no corpo e nos títulos dos materiais; Source Sans 3 na navegação, tabelas e controles; monoespaçada do sistema só no código, com realce de sintaxe gerado no build (Shiki). Texto de 18px/1,72, medida de até 68ch, H1 de 38px no desktop e 29–31px no celular. Labels em sentence case, não adornos.
+- Escala de espaçamento 4, 8, 12, 16, 24, 32, 48 e 64px. Linhas horizontais organizam o catálogo; bordas em controles, sem cartões, sombras decorativas ou gradientes.
+- AED, Controle e STD compartilham componentes; a diferença vem do conteúdo e da cor da disciplina, não de temas arbitrários.
 - Links identificáveis, navegação com breadcrumb e seção ativa, foco visível, alvos principais de pelo menos 44px.
-- Interações discretas em 120–180ms, apenas para feedback: busca, foco, cópia e abertura de navegação. Respeitar redução de movimento. Sem animação automática.
+- Interações discretas em 120–180ms, apenas para feedback: busca, foco, cópia e abertura de navegação. Respeitar redução de movimento. Sem animação automática nem entradas de seção.
 
 ## Composição
 ```
-[Portal de Estudos]                     [Buscar] [Tema] [GitHub]
-Engenharia de Computação            Buscar nos materiais
-Descrição breve                     [Assunto, unidade, exercício]
-Disciplinas                         35 documentos
-AED                                 Lógica / AED I / AED II
-Controle                            Controle I / Controle II / MATLAB
-STD                                 Unidades / Listas / Códigos
+Portal de Estudos                      [Buscar] [Tema] [GitHub]
+Engenharia de Computação
+Descrição breve
+[Pesquisar em 35 documentos            Ctrl K]
+Algoritmos e Estruturas de Dados ........... 16
+  Lógica 1   Estruturas I 2   Estruturas II 12
+Sistemas de Controle ....................... 11
+Sistemas de Transmissão de Dados ............ 8
 ```
 
 Disciplinas: índice de unidades e projetos na própria página; leitores: menu lateral, texto central, índice de seções. Em telas pequenas o menu é uma navegação expansível e o índice vira disclosure nativo.

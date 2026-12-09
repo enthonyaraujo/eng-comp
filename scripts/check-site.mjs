@@ -15,6 +15,8 @@ const errors = [];
 let links = 0;
 for (const [route, $] of pages) {
   if (!$('main h1').length) errors.push(route + ': missing heading');
+  if ($('.brand strong').text().trim() !== 'Portal de Estudos') errors.push(route + ': incorrect portal branding');
+  if (!$('title').text().includes('Portal de Estudos')) errors.push(route + ': incorrect page title');
   if ($('.katex-error').length) errors.push(route + ': invalid formula');
   $('a[href],img[src],script[src],link[href]').each((_, el) => {
     const raw = $(el).attr('href') || $(el).attr('src');

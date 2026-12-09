@@ -4,7 +4,7 @@ import 'katex/dist/katex.min.css';
 import {href} from '../lib/catalog';
 import Search from '../components/Search.astro';
 import Icon from '../components/Icon.astro';
-const {title='Study Portal',description='Portal acadêmico de Engenharia de Computação — UFERSA',subject} = Astro.props;
+const {title='Portal de Estudos',description='Portal acadêmico de Engenharia de Computação — UFERSA',subject} = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -12,13 +12,13 @@ const {title='Study Portal',description='Portal acadêmico de Engenharia de Comp
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="description" content={description}/>
-    <meta name="theme-color" content="#f6f8f6"/>
+    <meta name="theme-color" content="#000000"/>
     <link rel="preload" href={href()+'fonts/source-sans-3.woff2'} as="font" type="font/woff2" crossorigin="anonymous"/>
-    <title>{title==='Study Portal' ? 'Study Portal — Engenharia de Computação' : title+' · Study Portal'}</title>
+    <title>{title==='Portal de Estudos' ? 'Portal de Estudos — Engenharia de Computação' : title+' · Portal de Estudos'}</title>
     <link rel="icon" type="image/svg+xml" href={href()+'favicon.svg'}/>
     <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>
     <script is:inline>
-      try{const stored=localStorage.getItem('study-theme');document.documentElement.dataset.theme=stored==='dark'||stored==='light'?stored:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+      try{const stored=localStorage.getItem('study-theme');document.documentElement.dataset.theme=stored==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}
     </script>
   </head>
   <body>
@@ -26,20 +26,18 @@ const {title='Study Portal',description='Portal acadêmico de Engenharia de Comp
     <header class="header" data-pagefind-ignore>
       <div class="header-inner">
         {subject&&<button id="menu-toggle" type="button" class="icon-button mobile-menu" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir navegação"><Icon name="menu" size={22}/></button>}
-        <a class="brand" href={href()}><span class="brand-mark"><Icon name="book" size={22}/></span><span><strong>Study Portal</strong><small>Acervo de Engenharia de Computação</small></span></a>
+        <a class="brand" href={href()}><span class="brand-mark"><Icon name="book" size={22}/></span><span><strong>Portal de Estudos</strong><small>Acervo de Engenharia de Computação</small></span></a>
         <div class="header-actions"><Search/><button class="icon-button" type="button" id="theme-toggle" aria-label="Ativar tema escuro" aria-pressed="false"><span class="sun"><Icon name="sun" size={20}/></span><span class="moon"><Icon name="moon" size={20}/></span></button><a class="icon-button github-link" href="https://github.com/enthonyaraujo/study-portal" aria-label="Repositório do portal"><Icon name="github" size={20}/></a></div>
       </div>
     </header>
     <slot/>
-    <footer class="site-footer" data-pagefind-ignore><span>Study Portal — Engenharia de Computação, UFERSA</span><a href="https://github.com/enthonyaraujo">Enthony Araujo</a></footer>
+    <footer class="site-footer" data-pagefind-ignore><span>Portal de Estudos — Engenharia de Computação, UFERSA</span><a href="https://github.com/enthonyaraujo">Enthony Araujo</a></footer>
     <script>
       const root=document.documentElement;
       const theme=document.getElementById('theme-toggle')!;
-      const media=matchMedia('(prefers-color-scheme: dark)');
-      const syncTheme=()=>{const dark=root.dataset.theme==='dark';theme.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');theme.setAttribute('aria-pressed',String(dark));document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#161e1b':'#f6f8f6');};
+      const syncTheme=()=>{const dark=root.dataset.theme==='dark';theme.setAttribute('aria-label',dark?'Ativar tema claro':'Ativar tema escuro');theme.setAttribute('aria-pressed',String(dark));document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#000000':'#ffffff');};
       syncTheme();
       theme.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('study-theme',next)}catch{};syncTheme();});
-      media.addEventListener('change',()=>{let override=null;try{override=localStorage.getItem('study-theme')}catch{};if(!override){root.dataset.theme=media.matches?'dark':'light';syncTheme();}});
       const menu=document.getElementById('menu-toggle');const sidebar=document.getElementById('sidebar');
       if(menu&&sidebar){
         const small=matchMedia('(max-width:820px)');

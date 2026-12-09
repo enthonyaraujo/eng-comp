@@ -1,11 +1,11 @@
-# Sistema visual do Study Portal
+# Sistema visual do Portal de Estudos
 
 Direção: **biblioteca técnica**. Modo Read, com navegação operável. A página inicial é um índice consultável, não uma vitrine. O conteúdo acadêmico deve ser o elemento de maior presença.
 
 ## Fundamentos
 
-- Papel neutro esverdeado (#f6f8f6), painel branco (#ffffff), tinta (#202b27), texto secundário (#52625a), realce pinheiro (#285f4d) e filetes (#d9e2dc).
-- Tema escuro com superfície #161e1b, texto #e6eee8 e realce #93c9b0. Mesmos significados em ambos os temas.
+- Tema claro monocromático: fundo e painel brancos (#ffffff), texto (#171717), texto secundário (#595959), realce (#242424) e filetes (#dedede).
+- Tema escuro monocromático, padrão para novos acessos: fundo preto puro (#000000), painéis (#101010), texto (#f5f5f5), texto secundário (#b3b3b3) e realce (#e5e5e5). A escolha manual do tema é preservada. Mesmos significados em ambos os temas; as cores dos materiais acadêmicos originais são preservadas.
 - Source Sans 3 variável, hospedada localmente (OFL), para navegação e leitura; monoespaçada apenas para código. Texto 17–18px, largura de leitura até 77ch. H1 36–44px no desktop / 32px no celular. Labels em sentence case, não adornos.
 - Escala de espaçamento 4, 8, 12, 16, 24, 32, 48 e 64px. Linhas horizontais organizam o catálogo; bordas em controles, sem caixas decorativas.
 - AED, Controle e STD compartilham componentes; a diferença vem do conteúdo e agrupamento real, não de temas arbitrários.
@@ -14,7 +14,7 @@ Direção: **biblioteca técnica**. Modo Read, com navegação operável. A pág
 
 ## Composição
 ```
-[Study Portal]                     [Buscar] [Tema] [GitHub]
+[Portal de Estudos]                     [Buscar] [Tema] [GitHub]
 Engenharia de Computação            Buscar nos materiais
 Descrição breve                     [Assunto, unidade, exercício]
 Disciplinas                         35 documentos

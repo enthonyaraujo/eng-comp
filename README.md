@@ -1,4 +1,4 @@
-# Study Portal
+# Portal de Estudos
 
 Portal acadêmico de Engenharia de Computação da UFERSA. Integra anotações, exercícios e projetos de diferentes disciplinas em uma interface única.
 
@@ -40,6 +40,6 @@ GitHub Pages com **Source: GitHub Actions**. O workflow sincroniza os repositór
 
 ## Endereços anteriores
 
-Os portais antigos redirecionam para as respectivas disciplinas do Study Portal, inclusive as rotas de documentos conhecidas. Os repositórios de conteúdo e as fontes do Obsidian continuam independentes.
+Os portais antigos redirecionam para as respectivas disciplinas do Portal de Estudos, inclusive as rotas de documentos conhecidas. Os repositórios de conteúdo e as fontes do Obsidian continuam independentes.
 
 Astro, TypeScript, Tailwind CSS, KaTeX, Mermaid e Pagefind.

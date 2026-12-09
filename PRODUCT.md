@@ -1,4 +1,4 @@
-# Study Portal
+# Portal de Estudos
 
 ## Produto e usuários
 Acervo pessoal de consulta de Engenharia de Computação, UFERSA, mantido por Enthony Araujo. Reúne materiais de AED, Controle e STD que permanecem editáveis em repositórios independentes, inclusive pelo Obsidian.

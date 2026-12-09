@@ -2,7 +2,7 @@
 
 Portal acadêmico de Engenharia de Computação da UFERSA. Integra anotações, exercícios e projetos de diferentes disciplinas em uma interface única.
 
-[Acessar o portal de estudos](https://enthonyaraujo.github.io/study-portal/)
+[Acessar o portal de estudos](https://enthonyaraujo.github.io/eng-comp/)
 
 ## Repositórios de conteúdo
 
@@ -40,6 +40,6 @@ GitHub Pages com **Source: GitHub Actions**. O workflow sincroniza os repositór
 
 ## Endereços anteriores
 
-Os portais antigos redirecionam para as respectivas disciplinas do Portal de Estudos, inclusive as rotas de documentos conhecidas. Os repositórios de conteúdo e as fontes do Obsidian continuam independentes.
+O endereço oficial é https://enthonyaraujo.github.io/eng-comp/. Os endereços anteriores do portal e os sites individuais das disciplinas foram desativados. Os repositórios de conteúdo e as fontes do Obsidian continuam independentes.
 
 Astro, TypeScript, Tailwind CSS, KaTeX, Mermaid e Pagefind.
